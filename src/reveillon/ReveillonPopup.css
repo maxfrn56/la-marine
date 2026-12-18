@@ -1,0 +1,182 @@
+.rv-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.rv-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 15, 24, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.rv-popup-card {
+  position: relative;
+  width: min(580px, 100%);
+  font-variant-numeric: lining-nums;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(36px, 5vh, 48px) clamp(22px, 5vw, 50px) 30px;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(29, 68, 104, 0.85), transparent 75%),
+    linear-gradient(180deg, var(--navy-800), var(--navy-950));
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-600) transparent;
+}
+
+.rv-popup-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 234, 216, 0.2);
+  transition:
+    border-color 0.3s ease,
+    transform 0.5s var(--ease-out-expo);
+}
+
+.rv-popup-close span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  background: var(--cream);
+}
+
+.rv-popup-close span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.rv-popup-close span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.rv-popup-close:hover {
+  border-color: var(--gold);
+  transform: rotate(90deg);
+}
+
+.rv-popup-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.rv-popup-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.rv-popup-btn {
+  flex: 1 1 160px;
+  max-width: 230px;
+  padding: 14px 18px;
+  border-radius: 99px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.4s var(--ease-out-expo);
+}
+
+.rv-popup-btn:hover {
+  transform: translateY(-2px);
+}
+
+.rv-popup-btn--gold {
+  background: var(--gold);
+  color: var(--navy-950);
+}
+
+.rv-popup-btn--gold:hover {
+  background: var(--gold-bright);
+}
+
+.rv-popup-btn--ghost {
+  border: 1px solid rgba(201, 162, 75, 0.6);
+  color: var(--gold-bright);
+}
+
+.rv-popup-btn--ghost:hover {
+  border-color: var(--gold-bright);
+  background: rgba(201, 162, 75, 0.1);
+}
+
+.rv-popup-pdf {
+  position: relative;
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--cream-dim);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 234, 216, 0.35);
+  text-underline-offset: 5px;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.rv-popup-pdf:hover {
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold);
+}
+
+html.reveillon-open .book-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .rv-popup-card {
+    width: min(1000px, 100%);
+    padding: 54px 56px 48px;
+  }
+}
+
+/* Sur mobile, le menu défile et les boutons restent collés en bas. */
+@media (max-width: 899px), (max-height: 599px) {
+  .rv-popup-card {
+    padding-bottom: 0;
+  }
+  /* la barre de boutons doit dépendre directement de la carte pour rester collée */
+  .rv-popup .rv-menu,
+  .rv-popup .rv-foot {
+    display: contents;
+  }
+  .rv-popup .rv-toast {
+    position: relative;
+  }
+  .rv-popup-actions {
+    position: sticky;
+    bottom: 0;
+    margin-inline: calc(-1 * clamp(22px, 5vw, 50px));
+    padding: 16px clamp(22px, 5vw, 50px) 18px;
+    background: linear-gradient(180deg, rgba(6, 15, 24, 0) 0%, var(--navy-950) 28%);
+  }
+}
+
+@media (max-width: 520px) {
+  .rv-popup-btn {
+    max-width: none;
+  }
+}

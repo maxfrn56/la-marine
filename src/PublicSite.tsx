@@ -11,6 +11,7 @@ import CocktailsPage from "./pages/CocktailsPage";
 import HistoirePage from "./pages/HistoirePage";
 import ContactPage from "./pages/ContactPage";
 import MentionsPage from "./pages/MentionsPage";
+import ReveillonPage from "./pages/ReveillonPage";
 import { ReservationProvider } from "./reservations/ReservationProvider";
 
 function AnimatedRoutes({ started }: { started: boolean }) {
@@ -25,6 +26,7 @@ function AnimatedRoutes({ started }: { started: boolean }) {
         <Route path="/histoire" element={<HistoirePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/mentions-legales" element={<MentionsPage />} />
+        <Route path="/reveillon" element={<ReveillonPage />} />
       </Routes>
     </AnimatePresence>
   );
@@ -76,13 +78,14 @@ export default function PublicSite() {
     };
   }, [loaded]);
 
-  // Pendant la réservation, Lenis lâche le trackpad pour le panneau.
+  // Pendant la réservation (ou le pop-up du réveillon), Lenis lâche le trackpad pour le panneau.
   useEffect(() => {
     if (!lenis) return;
     const sync = () => {
       const locked =
         document.documentElement.classList.contains("booking-open") ||
-        document.documentElement.classList.contains("nav-open");
+        document.documentElement.classList.contains("nav-open") ||
+        document.documentElement.classList.contains("reveillon-open");
       if (locked) lenis.stop();
       else lenis.start();
     };

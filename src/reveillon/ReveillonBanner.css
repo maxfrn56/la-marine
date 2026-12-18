@@ -1,0 +1,128 @@
+.rv-banner {
+  position: relative;
+  font-variant-numeric: lining-nums;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  width: min(820px, 100%);
+  margin: clamp(30px, 5vh, 48px) auto 0;
+  padding: clamp(22px, 3vw, 30px) clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%, rgba(29, 68, 104, 0.75), transparent 70%),
+    var(--navy-950);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.4s ease,
+    transform 0.5s var(--ease-out-expo);
+}
+
+.rv-banner:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-3px);
+}
+
+.rv-banner-star {
+  position: absolute;
+  fill: var(--gold-bright);
+  filter: drop-shadow(0 0 6px rgba(230, 196, 122, 0.5));
+  pointer-events: none;
+}
+
+.rv-banner-star--a {
+  width: 18px;
+  top: 14px;
+  left: 46%;
+}
+
+.rv-banner-star--b {
+  width: 11px;
+  bottom: 14px;
+  left: 54%;
+  opacity: 0.8;
+}
+
+.rv-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rv-banner-occasion {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: var(--cream-dim);
+}
+
+.rv-banner-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 4.6vw, 54px);
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.rv-banner-details {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.rv-banner-cta {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 30px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--navy-950);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+.rv-banner-cta span {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.rv-banner:hover .rv-banner-cta {
+  background: var(--gold-bright);
+}
+
+.rv-banner:hover .rv-banner-cta span {
+  transform: translateX(6px);
+}
+
+@media (max-width: 640px) {
+  .rv-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rv-banner-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .rv-banner-star--a {
+    left: auto;
+    right: 22px;
+  }
+  .rv-banner-star--b {
+    left: auto;
+    right: 48px;
+    bottom: auto;
+    top: 46px;
+  }
+}
+
+.rv-banner-details span {
+  white-space: nowrap;
+}
