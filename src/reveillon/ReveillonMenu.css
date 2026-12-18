@@ -1,0 +1,245 @@
+/* ---------- fond étoilé commun (page + pop-up) ---------- */
+
+.rv-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rv-star {
+  position: absolute;
+  height: auto;
+  fill: var(--gold-bright);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 6px rgba(230, 196, 122, 0.55));
+  animation: rv-twinkle 4s ease-in-out infinite;
+}
+
+.rv-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.55;
+}
+
+@keyframes rv-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-star {
+    animation: none;
+  }
+}
+
+/* ---------- le menu ---------- */
+
+.rv-menu {
+  position: relative;
+  text-align: center;
+  color: var(--cream);
+  /* Cormorant dessine des chiffres « elzéviriens » (31 → 3ı) : on force les chiffres alignés */
+  font-variant-numeric: lining-nums;
+}
+
+.rv-kicker {
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.rv-occasion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 28px);
+  color: var(--cream);
+}
+
+.rv-occasion::before,
+.rv-occasion::after {
+  content: "";
+  width: clamp(28px, 6vw, 64px);
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.rv-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #f1d695 0%, var(--gold-bright) 45%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rv-details {
+  margin-top: 18px;
+  font-size: clamp(11px, 1.1vw, 13px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.rv-details i {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.rv-courses {
+  list-style: none;
+  margin: clamp(34px, 5vh, 52px) auto 0;
+  max-width: 640px;
+}
+
+.rv-courses li + li {
+  margin-top: 18px;
+}
+
+/* petit losange doré entre deux plats, comme sur l'affiche */
+.rv-courses li + li::before {
+  content: "✦";
+  display: block;
+  margin-bottom: 14px;
+  font-size: 9px;
+  color: var(--gold);
+}
+
+.rv-course-label {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.rv-course-dish {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.35;
+  color: var(--cream);
+  text-wrap: balance;
+}
+
+.rv-toast {
+  margin-top: clamp(40px, 6vh, 64px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(26px, 3vw, 36px);
+  color: var(--gold-bright);
+}
+
+/* ---------- version pop-up ---------- */
+
+.rv-menu--compact .rv-kicker {
+  font-size: 10px;
+}
+
+.rv-menu--compact .rv-occasion {
+  margin-top: 10px;
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+.rv-menu--compact .rv-title {
+  font-size: clamp(52px, 7vw, 84px);
+}
+
+.rv-menu--compact .rv-details {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  line-height: 1.8;
+}
+
+.rv-menu--compact .rv-courses {
+  margin-top: 26px;
+}
+
+.rv-menu--compact .rv-courses li + li {
+  margin-top: 10px;
+}
+
+.rv-menu--compact .rv-courses li + li::before {
+  margin-bottom: 8px;
+  font-size: 8px;
+}
+
+.rv-menu--compact .rv-course-label {
+  font-size: 10px;
+}
+
+.rv-menu--compact .rv-course-dish {
+  margin-top: 3px;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+
+.rv-menu--compact .rv-toast {
+  margin-top: 24px;
+  font-size: clamp(22px, 2.4vw, 26px);
+}
+
+/* Sur grand écran, le pop-up passe en deux colonnes : titre et boutons à
+   gauche, le déroulé du menu à droite. Tout tient sans faire défiler. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .rv-menu--compact {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-areas:
+      "head courses"
+      "foot courses";
+    grid-template-rows: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .rv-menu--compact .rv-head {
+    grid-area: head;
+    align-self: end;
+  }
+  .rv-menu--compact .rv-foot {
+    grid-area: foot;
+    align-self: start;
+  }
+  .rv-menu--compact .rv-courses {
+    grid-area: courses;
+    align-self: center;
+    margin: 0;
+    padding-left: 48px;
+    border-left: 1px solid rgba(201, 162, 75, 0.28);
+  }
+  .rv-menu--compact .rv-title {
+    font-size: 76px;
+  }
+  .rv-menu--compact .rv-occasion {
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .rv-menu--compact .rv-occasion::before,
+  .rv-menu--compact .rv-occasion::after {
+    width: 28px;
+  }
+}
+
+/* une mention ne se coupe jamais en deux (« 110 € / par personne ») */
+.rv-details span {
+  white-space: nowrap;
+}

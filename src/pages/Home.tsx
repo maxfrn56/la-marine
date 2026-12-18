@@ -6,6 +6,7 @@ import Carte from "../components/Carte";
 import Bar from "../components/Bar";
 import Galerie from "../components/Galerie";
 import Avis from "../components/Avis";
+import ReveillonPopup from "../reveillon/ReveillonPopup";
 
 export default function Home({ started }: { started: boolean }) {
   return (
@@ -17,6 +18,7 @@ export default function Home({ started }: { started: boolean }) {
       <Bar />
       <Galerie />
       <Avis />
+      <ReveillonPopup started={started} />
     </PageTransition>
   );
 }

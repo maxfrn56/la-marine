@@ -8,6 +8,7 @@ import type { Category, Dish } from "../api/types";
 import carpaccio from "../assets/photos/carpaccio.png";
 import entreeVerte from "../assets/photos/entree-verte.png";
 import salle from "../assets/photos/salle.png";
+import ReveillonBanner from "../reveillon/ReveillonBanner";
 import "./CartePage.css";
 
 function MenuSection({
@@ -107,6 +108,8 @@ export default function CartePage() {
           <i>✦</i>
           <span>Produits selon arrivage</span>
         </motion.div>
+
+        <ReveillonBanner />
 
         {loading && <p className="carte-page-state">Chargement de la carte…</p>}
         {error && <p className="carte-page-state">{error}</p>}
